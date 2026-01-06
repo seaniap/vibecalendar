@@ -37,8 +37,11 @@
                     <span class="bg-orange-500 text-white p-2 rounded-lg shadow-sm"><i class="fas fa-bolt"></i></span>
                     <span class="font-bold text-xl tracking-tight text-stone-800">Vibe Coding</span>
                 </div>
-                <div class="flex items-center">
+                <div class="flex items-center gap-4">
                     <span class="text-sm text-stone-500 font-medium hidden md:block">雙向同步災難模擬器</span>
+                    <a href="solution.html" class="text-sm text-orange-600 font-medium hover:text-orange-700 transition-colors">
+                        <i class="fas fa-lightbulb mr-1"></i>查看解法
+                    </a>
                 </div>
             </div>
         </div>
@@ -192,74 +195,18 @@
             </div>
         </section>
 
-        <!-- 3. THE SOLUTION (Emoji Script) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
-            <div class="space-y-6">
-                <div class="bg-orange-100 w-12 h-12 rounded-xl flex items-center justify-center text-orange-600 text-xl mb-2">
+        <!-- Link to Solution Page -->
+        <section class="text-center py-12">
+            <div class="bg-gradient-to-r from-orange-50 to-emerald-50 rounded-2xl p-8 border border-orange-200">
+                <div class="bg-orange-100 w-16 h-16 rounded-xl flex items-center justify-center text-orange-600 text-2xl mx-auto mb-4">
                     <i class="fas fa-lightbulb"></i>
                 </div>
-                <h2 class="text-3xl font-bold text-stone-900">Vibe Coding 解法：<br>一張便利貼 (Tag)</h2>
-                <p class="text-stone-600 text-lg leading-relaxed">
-                    要解決無限迴圈，不需要高深的演算法。我們只需要規定：<br>
-                    <span class="font-bold text-stone-800 bg-orange-100 px-2 rounded">「任何人抄寫行程時，必須在上面貼一張寫著自己名字的便利貼。」</span>
-                </p>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
-                    <h4 class="font-bold text-stone-800 mb-4 border-b pb-2">程式邏輯翻譯 (Emoji 劇本)</h4>
-                    <ul class="space-y-4">
-                        <li class="flex gap-3">
-                            <span class="text-2xl">👀</span>
-                            <div>
-                                <strong class="text-stone-800">檢查便利貼</strong>
-                                <p class="text-sm text-stone-500">看到「對方」的名字？那是回音，<span class="text-red-500 font-bold">停！</span></p>
-                            </div>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="text-2xl">🏷️</span>
-                            <div>
-                                <strong class="text-stone-800">貼上便利貼</strong>
-                                <p class="text-sm text-stone-500">這是新行程？抄過去並<span class="text-emerald-500 font-bold">貼上我的名字</span>。</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Interactive Code Block -->
-            <div class="bg-stone-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-                <div class="bg-stone-800 px-4 py-3 flex items-center gap-2 border-b border-stone-700">
-                    <div class="flex gap-1.5">
-                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                    </div>
-                    <span class="ml-2 text-stone-400 font-mono text-xs">sync_logic.js</span>
-                </div>
-                <div class="p-6 overflow-x-auto custom-scrollbar flex-grow">
-<pre><code class="language-javascript text-sm leading-relaxed text-stone-300">
-<span class="text-purple-400">const</span> CONFIG = {
-  <span class="text-stone-500">// 👇 防爆關鍵：準備兩種顏色的便利貼</span>
-  TAG_FROM_A: <span class="text-yellow-300">'FROM_A'</span>, 
-  TAG_FROM_B: <span class="text-yellow-300">'FROM_B'</span>
-};
-
-<span class="text-purple-400">function</span> <span class="text-blue-400">processSync</span>(event, targetCal, myTag, ignoreTag) {
-  
-  <span class="text-stone-500">// 🛑 防呆檢查 (最重要的瞬間！)</span>
-  <span class="text-stone-500">// 工人問：「這上面有貼對面的名字嗎？」</span>
-  <span class="text-purple-400">if</span> (event.<span class="text-blue-400">getTag</span>(ignoreTag)) {
-     <span class="text-stone-500">// 「有！這是回音，我不動它。」</span>
-     <span class="text-purple-400">return</span>; 
-  }
-
-  <span class="text-stone-500">// ✅ 建立新行程</span>
-  <span class="text-purple-400">const</span> newEvent = targetCal.<span class="text-blue-400">createEvent</span>(event.title);
-  
-  <span class="text-stone-500">// 👇 關鍵動作：貼上我的便利貼！</span>
-  <span class="text-stone-500">// 下次對面看到，就知道這是我傳的。</span>
-  newEvent.<span class="text-blue-400">setTag</span>(myTag, <span class="text-green-400">'true'</span>); 
-}
-</code></pre>
-                </div>
+                <h2 class="text-2xl font-bold text-stone-900 mb-3">想知道解法嗎？</h2>
+                <p class="text-stone-600 mb-6">了解如何用一張「便利貼」解決無限迴圈問題</p>
+                <a href="solution.html" class="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold transition-colors shadow-lg">
+                    <i class="fas fa-arrow-right"></i>
+                    查看 Vibe Coding 解法
+                </a>
             </div>
         </section>
 
